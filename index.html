@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>응애! 베비몬 키우기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Jua&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="particles-container"></div>
+
+  <div class="bg-wrapper" id="bg-wrapper">
+    <div class="stars" id="stars"></div>
+
+    <div class="device-card" id="device-card">
+
+      <!-- Top bar -->
+      <div class="top-bar">
+        <div class="app-title">응애! 베비몬 키우기</div>
+        <div class="top-actions">
+          <button class="icon-btn" id="mute-btn" title="음소거 토글">🔊</button>
+          <button class="icon-btn reset-btn" id="reset-btn" title="다시 키우기">🔄</button>
+        </div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="stats-row">
+        <div class="stat-chip">
+          <span class="stat-label">LV</span>
+          <span class="stat-value" id="level-val">1</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-label">EXP</span>
+          <span class="stat-value" id="exp-val">0</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-label">⭐ 포인트</span>
+          <span class="stat-value" id="points-val">0</span>
+        </div>
+      </div>
+
+      <!-- EXP bar -->
+      <div class="exp-bar-wrap">
+        <div class="exp-bar-bg">
+          <div class="exp-bar-fill" id="exp-bar-fill"></div>
+        </div>
+        <span class="exp-bar-label" id="exp-bar-label">0 / 100 EXP</span>
+      </div>
+
+      <!-- Babygochi viewport -->
+      <div class="baby-viewport" id="baby-viewport">
+        <div class="baby-wrap">
+          <div class="crown-overlay" id="crown-overlay">👑</div>
+          <div class="baby-emoji" id="baby-emoji">🐻</div>
+        </div>
+        <div class="level-badge" id="level-badge">꼬물이 아기 곰</div>
+        <div class="sleep-zzz" id="sleep-zzz">💤</div>
+      </div>
+
+      <!-- Gauge bars -->
+      <div class="gauges">
+        <div class="gauge-row">
+          <span class="gauge-icon">💧</span>
+          <div class="gauge-track">
+            <div class="gauge-fill water-fill" id="water-fill"></div>
+          </div>
+          <span class="gauge-pct" id="water-pct">50%</span>
+        </div>
+        <div class="gauge-row">
+          <span class="gauge-icon">🧍</span>
+          <div class="gauge-track">
+            <div class="gauge-fill posture-fill" id="posture-fill"></div>
+          </div>
+          <span class="gauge-pct" id="posture-pct">50%</span>
+        </div>
+        <div class="gauge-row">
+          <span class="gauge-icon">😴</span>
+          <div class="gauge-track">
+            <div class="gauge-fill sleep-fill" id="sleep-fill"></div>
+          </div>
+          <span class="gauge-pct" id="sleep-pct">50%</span>
+        </div>
+      </div>
+
+      <!-- Quest buttons -->
+      <div class="quest-buttons">
+        <button class="quest-btn water-btn" id="water-btn" onclick="drinkWater()">
+          <span class="btn-icon">💧</span>
+          <span class="btn-text">물 한 잔 마시기</span>
+        </button>
+
+        <button class="quest-btn posture-btn" id="posture-btn" onclick="startPostureTimer()">
+          <span class="btn-icon">🧍</span>
+          <span class="btn-text" id="posture-btn-text">30분 바른 자세 타이머</span>
+        </button>
+
+        <button class="quest-btn sleep-btn" id="sleep-btn" onclick="toggleSleep()">
+          <span class="btn-icon">🌙</span>
+          <span class="btn-text" id="sleep-btn-text">일찍 자기 잠자기</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Level up overlay -->
+  <div class="levelup-overlay" id="levelup-overlay">
+    <div class="levelup-box">
+      <div class="levelup-emoji" id="levelup-emoji">🎉</div>
+      <div class="levelup-title">레벨 업!</div>
+      <div class="levelup-desc" id="levelup-desc">말랑말랑 촉촉 곰으로 진화!</div>
+      <button class="levelup-close" onclick="closeLevelUp()">와! 신나!</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
